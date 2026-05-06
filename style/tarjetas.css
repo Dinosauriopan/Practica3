@@ -1,0 +1,162 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color: white;
+    margin: 0;
+    padding: 0;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.titulo{
+    text-align: center;
+    margin-bottom: 30px;
+    padding-top: 20px;
+}
+
+/* ===== HEADER ===== */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+/* LOGO */
+.logo {
+    margin: 0;
+}
+
+.logo a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.5rem;
+}
+
+.logo a:hover {
+    color: #00e5ff;
+}
+
+/* NAV */
+.nav a {
+    color: white;
+    margin-left: 20px;
+    text-decoration: none;
+    transition: 0.2s;
+    font-weight: 500;
+}
+
+/* HOVER */
+.nav a:hover {
+    color: #00e5ff;
+}
+
+
+/* GRID */
+.contenedor {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+/* CARDS */
+.card {
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Efecto hover */
+.card:hover {
+    transform: translateY(-5px) scale(1.02);
+}
+
+/* Borde animado */
+.card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 12px;
+    padding: 2px;
+    background: linear-gradient(45deg, #00c6ff, #0072ff, #00ffcc);
+    -webkit-mask: 
+        linear-gradient(#000 0 0) content-box, 
+        linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+            mask-composite: exclude;
+}
+
+/* Card destacada */
+.card.destacada {
+    grid-column: span 2;
+    background: linear-gradient(135deg,#000000 ,#1bb7fa);
+}
+
+.card.destacada::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 12px;
+    padding: 2px;
+    background: linear-gradient(45deg, #ff9d00, #ff0000, #eaff00);
+    -webkit-mask: 
+        linear-gradient(#000 0 0) content-box, 
+        linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+            mask-composite: exclude;
+}
+
+.card h2 {
+    margin-top: 0;
+    color: #fff;
+}
+
+.card p {
+    margin: 6px 0;
+    font-size: 14px;
+    color: #e0e0e0;
+}
+
+.card strong {
+    color: #00e5ff;
+}
+
+/* ===== FOOTER ===== */
+.footer {
+    width: 100%;
+    margin-top: 40px;
+    padding: 15px 0;
+
+    text-align: center;
+
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(10px);
+
+    border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+.footer p {
+    margin: 5px 0;
+    font-size: 14px;
+    color: #ccc;
+}
